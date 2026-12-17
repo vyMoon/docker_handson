@@ -1,0 +1,20 @@
+services:
+  wordpress:
+    image: wordpress:latest
+    environment:
+      WORDPRESS_DB_HOST: db             
+      WORDPRESS_DB_USER: root
+      WORDPRESS_DB_PASSWORD: pass
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DB_PREFIX: wp_
+  db:
+    image: mariadb:latest
+    environment:
+      MARIADB_ROOT_PASSWORD: pass
+      MARIADB_DATABASE: wp
+  revproxy:
+    image: caddy:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
